@@ -268,5 +268,32 @@
   "description": "The Arctic Tern is a slim white tern that breeds in the far north and flies to the Antarctic and back, seeing two summers each year. Birds pass New Zealand on the way, most often in November.",
   "sound_description": "A sharp alarm call when anything enters the colony, and an advertising call between birds.",
   "naughty_description": "a sun-chaser who has not seen winter in years"
+ },
+ {
+  "eBird": "grwpet2",
+  "common_name": "Grey-faced Petrel",
+  "scientific_name": "Pterodroma gouldi",
+  "extra_name": "Petrel",
+  "description": "The Grey-faced Petrel (ōi) is a large black-brown seabird with pale grey feathers around a black bill. It breeds only in the northern North Island, mostly on offshore islands, and lays its single egg in a burrow in the middle of winter. Moutohorā (Whale Island) has the largest colony, with about 95,000 pairs.",
+  "sound_description": "High whistles and low moans, heard over the colony at night.",
+  "naughty_description": "a night-shift sailor who whistles all the way home to a hole in the ground"
+ },
+ {
+  "eBird": "cabgoo1",
+  "common_name": "Cape Barren Goose",
+  "scientific_name": "Cereopsis novaehollandiae",
+  "extra_name": "Goose",
+  "description": "The Cape Barren Goose is a big, pale grey goose from southern Australia, with a yellow-green patch covering most of its short black bill. Several early releases in New Zealand died out. A small population from a later release lives near Christchurch.",
+  "sound_description": "Both sexes grunt like pigs, and hiss when alarmed. Males also give a fast, high honk, often in flight.",
+  "naughty_description": "a goose who grunts like a pig and wears lime-green nose cream"
+ },
+ {
+  "eBird": "sopsku1",
+  "common_name": "South Polar Skua",
+  "scientific_name": "Stercorarius maccormicki",
+  "extra_name": "Skua",
+  "description": "The South Polar Skua is a stocky, grey-brown seabird that breeds on the coasts of Antarctica, including the Ross Sea. It spends the winter at sea in the Pacific, Indian and Atlantic Oceans. It passes through New Zealand waters on the way, though few sightings are on record.",
+  "sound_description": "A raw, falling 'ah-ah-ah' given with raised wings to hold a territory.",
+  "naughty_description": "an Antarctic bouncer who cackles at penguins and holidays in the tropics"
  }
 ]
