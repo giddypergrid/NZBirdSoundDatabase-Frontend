@@ -36,21 +36,3 @@ export interface ClassifyResponse {
   confidence: number;
   top_predictions: ClassifyPrediction[];
 }
-
-// ==================== Semantic Search Types ====================
-
-export interface SearchByDescriptionHit {
-  eBird: string;
-  common_name: string;
-  scientific_name: string;
-  score: number;
-  best_field: 'name' | 'description' | 'sound_description' | 'naughty_description' | string;
-  strong_match: boolean;
-}
-
-export interface SearchByDescriptionResponse {
-  query: string;
-  threshold: number;
-  count: number;
-  results: SearchByDescriptionHit[];
-}

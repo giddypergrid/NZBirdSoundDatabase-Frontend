@@ -4,7 +4,6 @@ import {
   BirdListParams,
   PaginatedResponse,
   ClassifyResponse,
-  SearchByDescriptionResponse,
 } from "types/bird";
 import { API_BASE_URL } from "settings";
 
@@ -22,19 +21,6 @@ export const birdApi = {
   list: (params?: BirdListParams): Promise<AxiosResponse<PaginatedResponse<Bird>|Bird[]>> =>
     apiClient.get("/birds/", { params }),
 
-};
-
-// ==================== Semantic Search Endpoints ====================
-
-export const searchApi = {
-  byDescription: (
-    query: string,
-    topK: number = 4,
-    threshold: number = 0.45,
-  ): Promise<AxiosResponse<SearchByDescriptionResponse>> =>
-    apiClient.get("/search-by-description/", {
-      params: { q: query, top_k: topK, threshold },
-    }),
 };
 
 // ==================== Classify Endpoints ====================
