@@ -18,11 +18,14 @@ const Pixels = React.memo<{ rows: string[]; colors: Record<string, string>; clas
 ));
 export default Pixels;
 
+/** True when the visitor has asked for less motion. */
+export const stillness = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /** Steps through `beat` while `on`. With reduced motion it holds the first drawing instead. */
 export const useBeat = (on: boolean, beat: number[], ms: number) => {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    if (!on || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!on || stillness()) return;
     const timer = setInterval(() => setStep(n => n + 1), ms);
     return () => { clearInterval(timer); setStep(0); };
   }, [on, ms]);
@@ -33,6 +36,6 @@ export const useBeat = (on: boolean, beat: number[], ms: number) => {
 const FONT: Record<string, string> = {
   N: '1...1 11..1 1.1.1 1..11 1...1', Z: '11111 ...1. ..1.. .1... 11111', B: '1111. 1...1 1111. 1...1 1111.', I: '111 .1. .1. .1. 111',
   R: '1111. 1...1 1111. 1..1. 1...1', D: '1111. 1...1 1...1 1...1 1111.', S: '.1111 1.... .111. ....1 1111.', O: '.111. 1...1 1...1 1...1 .111.',
-  U: '1...1 1...1 1...1 1...1 .111.', G: '.1111 1.... 1..11 1...1 .1111', ' ': '... ... ... ... ...',
+  U: '1...1 1...1 1...1 1...1 .111.', ' ': '... ... ... ... ...',
 };
 export const letters = (text: string) => [0, 1, 2, 3, 4].map(r => text.split('').map(c => FONT[c].split(' ')[r]).join('.'));

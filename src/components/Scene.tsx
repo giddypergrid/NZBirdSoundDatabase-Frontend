@@ -1,14 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SHEEP } from 'data/sprites';
+import { SPRITES } from 'data/sprites';
 import { birdName, clock } from 'helpers/birds';
 import { Bird } from 'types/bird';
-import Pixels, { letters, useBeat } from './Pixels';
-import { usePlayer } from './Player';
+import NoticeBoard from './NoticeBoard';
+import Pixels, { stillness } from './Pixels';
+import { Status, usePlayer } from './Player';
+import Sheep from './Sheep';
 import Singer from './Singer';
 
 // Pixel birds on a farm fence, in the manner of early 2000s pixel art pages.
+// Press one and it drops to the grass to sing, while the next bird waiting takes its place on the wire.
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 
@@ -24,140 +26,133 @@ const RIDGE = (() => {
   }).join(''));
 })();
 
-// The finish line, a chequered post with a wider line painted on the grass below it. Both are cut to length in the CSS.
-const chequer = (width: number, height: number) => Array.from({ length: height }, (_, y) => Array.from({ length: width }, (__, x) => ((x >> 1) + (y >> 1)) % 2 ? 'w' : 'k').join(''));
-const POST = ['.rrrr.', 'rrrrrr', '.rrrr.', ...chequer(6, 104)];
-const PAINT = chequer(10, 30);
-const SIGN = letters('SING');
-const INK = { k: '#1d2b36', w: '#ffffff', r: '#d9422b', '1': '#1d2b36' };
+// The names on the tags. The first seven start on the wire, left to right, and the others wait their turn in this order.
+const NAMES: Record<string, string> = {
+  tui1: 'Tui', kea1: 'Kea', nezfan1: 'Fantail', morepo2: 'Morepork', nibkiw1: 'Kiwi', litpen1: 'Penguin', purswa6: 'Pukeko',
+  sackin1: 'Kingfisher', nezpig2: 'Kereru', nezbel1: 'Bellbird', ausmag2: 'Magpie', silver3: 'Silvereye', kokako3: 'Kokako', parshe1: 'Shelduck', saddle2: 'Saddleback',
+};
+const PLACES = 7;
 
-// Left to right along the wire. Phones put the first four on the top wire and the rest on the one below.
-const LINEUP = ['tui1', 'kea1', 'nezfan1', 'morepo2', 'nibkiw1', 'litpen1', 'purswa6'];
+// Phones put the first four places on the top wire and the rest on the one below.
 const TOP = 4;
-const SHORT: Record<string, string> = { nibkiw1: 'Kiwi', litpen1: 'Penguin' };
-const place = (id: string): Vars => {
-  const i = LINEUP.indexOf(id);
-  const row = i < TOP ? 0 : 1;
-  return { '--i': i / (LINEUP.length - 1), '--row': row, '--col': row ? (i - TOP) / (LINEUP.length - TOP - 1) : i / (TOP - 1) };
+const place = (slot: number): Vars => {
+  const row = slot < TOP ? 0 : 1;
+  const col = row ? (slot - TOP) / (PLACES - TOP - 1) : slot / (TOP - 1);
+  const i = slot / (PLACES - 1);
+  // The bubble goes on the roomier side of the singer, so --right is 1 in the right half of the scene.
+  return { '--i': i, '--right': i < 0.5 ? 0 : 1, '--row': row, '--col': col, '--col-right': col < 0.5 ? 0 : 1 };
 };
 
-// What the pointer has hold of. `dx` and `dy` are from the pointer to the bird's top left corner.
-type Grip = { id: string; pointer: number; bird: Element; startX: number; startY: number; dx: number; dy: number; x: number; y: number; moved: boolean; ready: boolean };
-const DRAG_FROM = 6;
-const between = (low: number, n: number, high: number) => Math.max(low, Math.min(n, high));
+// One bird's stay in the scene. `key` counts the arrivals, so a bird that comes back later is a new visit.
+type Visit = { key: number; id: string; slot: number };
+type Cast = { wire: Visit[]; down?: Visit; off: Visit[]; waiting: string[]; next: number };
 
-const Scene: React.FC<{ birds: Bird[] }> = ({ birds }) => {
-  const { eBird: singing, clip, status, seconds, toggle, start, prepare } = usePlayer();
-  const scene = useRef<HTMLElement>(null);
-  const post = useRef<HTMLDivElement>(null);
-  const grip = useRef<Grip | null>(null);
-  const dragged = useRef(false);
-  const [held, setHeld] = useState('');
-  const [crossed, setCrossed] = useState('');
+const opening = (ids: string[]): Cast => ({ wire: ids.slice(0, PLACES).map((id, slot) => ({ key: slot, id, slot })), off: [], waiting: ids.slice(PLACES), next: PLACES });
 
-  const active = status !== 'idle' && clip === 0 && LINEUP.includes(singing) ? singing : '';
-  const speaker = birds.find(b => b.eBird === active);
-  const rest = birds.length - LINEUP.length;
-  const spot = (id: string) => (held === id ? 'hand' : crossed === id && active === id ? 'line' : 'wire');
-  const flag = useBeat(!!active && crossed === active, [1, 2], 180);
-
-  // When the song ends, or another bird takes over, the bird at the line goes back to its place.
-  useEffect(() => { if (crossed && crossed !== active) setCrossed(''); }, [crossed, active]);
-
-  const grab = (id: string) => (e: React.PointerEvent<HTMLButtonElement>) => {
-    dragged.current = false;
-    if (e.button !== 0 || !e.isPrimary) return;
-    const bird = e.currentTarget.querySelector('.bird');
-    if (!bird) return;
-    const box = bird.getBoundingClientRect();
-    // A finger covers a small bird, so lift the bird clear of it.
-    const lift = e.pointerType === 'mouse' ? 0 : 26;
-    grip.current = { id, pointer: e.pointerId, bird, startX: e.clientX, startY: e.clientY, dx: e.clientX - box.left, dy: e.clientY - box.top + lift, x: 0, y: 0, moved: false, ready: false };
-    e.currentTarget.setPointerCapture(e.pointerId);
+/** The cast after the player moves on to `on`, which is '' when no bird in the scene has the player. */
+const follow = (cast: Cast, on: string): Cast => {
+  if ((cast.down?.id ?? '') === on) return cast;
+  const off = cast.down ? [...cast.off, cast.down] : cast.off;
+  const down = cast.wire.find(v => v.id === on);
+  if (!down) return cast.down ? { ...cast, down: undefined, off } : cast;
+  // After a long run of quick presses all the others may still be on their way out. Then the first of those turns round.
+  const waiting = cast.waiting.length ? cast.waiting : [off[0].id];
+  const newcomer = { key: cast.next, id: waiting[0], slot: down.slot };
+  return {
+    wire: cast.wire.map(v => (v === down ? newcomer : v)), down, next: cast.next + 1,
+    off: off.filter(v => v.id !== newcomer.id), waiting: waiting.slice(1),
   };
+};
 
-  const drag = (e: React.PointerEvent) => {
-    const g = grip.current;
-    if (!g || g.pointer !== e.pointerId || !scene.current || !post.current) return;
-    const far = Math.max(Math.abs(e.clientX - g.startX), e.pointerType === 'mouse' ? Math.abs(e.clientY - g.startY) : 0);
-    if (!g.moved && far < DRAG_FROM) return;
-    const line = post.current.getBoundingClientRect();
-    const lineX = line.left + line.width / 2;
-    if (!g.moved) {
-      g.moved = dragged.current = true;
-      g.ready = g.bird.getBoundingClientRect().left > lineX;
-      prepare(g.id);
-      scene.current.style.setProperty('--x', '0px');
-      scene.current.style.setProperty('--y', '0px');
-      flushSync(() => { setHeld(g.id); setCrossed(''); });
+// The birds as they were left, so that Back from a bird's page finds the same ones.
+let kept = opening(Object.keys(NAMES));
+
+type Spot = 'wire' | 'down' | 'off';
+const time = (spot: Spot, slot: number, walks?: boolean) =>
+  spot === 'down' ? 480 : spot === 'off' ? (walks ? 700 + slot * 170 : 1100) : walks ? 1500 - slot * 80 : 1150 - slot * 60;
+
+type PerchProps = { visit: Visit; spot: Spot; bird?: Bird; status: Status; seconds: number; press: (id: string) => void; left: (visit: Visit) => void };
+
+const Perch: React.FC<PerchProps> = ({ visit, spot, bird, status, seconds, press, left }) => {
+  const { key, id, slot } = visit;
+  const box = useRef<HTMLDivElement>(null);
+  const [settled, setSettled] = useState(key < PLACES ? spot : '');
+  const moving = settled !== spot && !stillness();
+  const { walks } = SPRITES[id];
+  const ms = time(spot, slot, walks);
+  const on = status === 'playing' || status === 'loading';
+
+  useEffect(() => {
+    if (settled === spot && spot !== 'off') return;
+    const timer = setTimeout(() => (spot === 'off' ? left(visit) : setSettled(spot)), stillness() ? 0 : ms);
+    return () => clearTimeout(timer);
+  }, [settled, spot, ms, left, visit]);
+
+  // A bird that leaves hands the keyboard to the one that took its place.
+  useLayoutEffect(() => {
+    if (spot === 'off' && box.current?.contains(document.activeElement)) {
+      document.querySelector<HTMLElement>(`.visit[data-spot='wire'][data-slot='${slot}'] .perch`)?.focus({ preventScroll: true });
     }
-    const area = scene.current.getBoundingClientRect();
-    const box = g.bird.getBoundingClientRect();
-    const left = between(area.left - box.width / 2, e.clientX - g.dx, area.right - box.width / 2);
-    g.x += left - box.left;
-    g.y += between(area.top, e.clientY - g.dy, area.bottom - box.height) - box.top;
-    scene.current.style.setProperty('--x', `${g.x}px`);
-    scene.current.style.setProperty('--y', `${g.y}px`);
-    // All seven face left, so the beak crosses first. Pulling back a little way arms the line again.
-    if (g.ready && left <= lineX) {
-      g.ready = false;
-      setCrossed(g.id);
-      start(g.id);
-    } else if (left > lineX + 24) g.ready = true;
-  };
-
-  const letGo = (e: React.PointerEvent) => {
-    const g = grip.current;
-    if (!g || g.pointer !== e.pointerId) return;
-    if (e.type === 'pointerup') drag(e);
-    grip.current = null;
-    setHeld('');
-    // The click that ends a drag comes right after this, so wait for it before accepting presses again.
-    setTimeout(() => { dragged.current = false; });
-    if (!g.moved || e.type !== 'pointerup') return;
-    if (g.ready) setCrossed('');
-    // Browsers refuse sound during a first touch drag and allow it as the finger lifts, so ask again here.
-    if (active === g.id && status !== 'playing') start(g.id);
-  };
+  }, [spot, slot]);
 
   return (
-    <section className="scene" ref={scene} aria-label="Birds to play">
-      <Pixels className="ridge" rows={RIDGE} colors={{ m: '#93bfcb', s: '#e9f4f6' }} />
-      <div className="wrap intro">
-        <h1>Drag a bird past the post to hear it</h1>
-        <p>Or press one.{rest > 0 && <> The other {rest} are below.</>}</p>
-      </div>
-      <div className="grass" aria-hidden="true" />
-      <div className="fence" aria-hidden="true" />
-      <div className="finish" ref={post} aria-hidden="true">
-        <div className="post"><Pixels rows={POST} colors={INK} /></div>
-        <Pixels className="paint" rows={PAINT} colors={{ w: '#ffffff', k: '#5f8c35' }} />
-        <span className="sign"><Pixels rows={SIGN} colors={INK} /></span>
-      </div>
-      <div className="sheep" aria-hidden="true"><Pixels rows={flag ? SHEEP.flag[flag - 1] : held || active ? SHEEP.look : SHEEP.graze} colors={SHEEP.colors} /></div>
-      {LINEUP.map(id => {
-        const bird = birds.find(b => b.eBird === id);
-        const mine = active === id ? status : 'idle';
-        const on = mine === 'playing' || mine === 'loading';
-        return (
-          <button key={id} type="button" className="perch at" style={place(id)} data-spot={spot(id)} data-on={active === id} data-status={mine}
-            onPointerDown={grab(id)} onPointerMove={drag} onPointerUp={letGo} onPointerCancel={letGo}
-            onClick={() => { if (!dragged.current) toggle(id); }} aria-label={`${on ? 'Stop' : 'Play'} ${bird ? birdName(bird) : id}`}>
-            <Singer id={id} on={mine === 'playing'} />
-            <span className="tag">{mine === 'playing' ? clock(seconds) : SHORT[id] ?? (bird ? birdName(bird) : ' ')}</span>
-          </button>
-        );
-      })}
-      {active && speaker && (
-        <div className="say at" style={place(active)} data-spot={spot(active)} role="status">
+    <div className="visit" ref={box} style={{ ...place(slot), '--ms': `${ms}ms` } as Vars} data-bird={id} data-slot={slot} data-spot={spot} data-moving={moving} data-walks={!!walks} aria-hidden={spot === 'off'}>
+      <button type="button" className="perch" data-status={status} tabIndex={spot === 'off' ? -1 : undefined} onClick={() => press(id)}
+        onKeyDown={e => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }} aria-label={`${on ? 'Stop' : 'Play'} ${bird ? birdName(bird) : NAMES[id]}`}>
+        <Singer id={id} on={status === 'playing'} moving={moving} />
+        <span className="tag">{status === 'playing' ? clock(seconds) : NAMES[id]}</span>
+      </button>
+      {spot !== 'wire' && bird && (
+        <div className="say" role="status">
           <p>
             {status === 'error' ? 'That clip did not load. Press again to retry.'
-              : status === 'blocked' ? (held ? 'Let go and I will sing.' : 'Press me and I will sing.')
-                : <>I’m {speaker.naughty_description}. <Link to={`/bird/${active}`}>More about me</Link></>}
+              : status === 'blocked' ? 'Press me and I will sing.'
+                : <>I’m {bird.naughty_description}. <Link to={`/bird/${id}`}>More about me</Link></>}
           </p>
         </div>
       )}
-    </section>
+    </div>
+  );
+};
+
+const Scene: React.FC<{ birds: Bird[] }> = ({ birds }) => {
+  const { eBird, clip, status, seconds, toggle } = usePlayer();
+  const [cast, setCast] = useState(kept);
+  // The player decides who is singing, so a press here, a press on a card below and the end of a song all come through here.
+  const now = follow(cast, status !== 'idle' && clip === 0 ? eBird : '');
+  if (now !== cast) setCast(now);
+
+  useEffect(() => {
+    kept = { ...opening([...cast.wire.map(v => v.id), ...cast.waiting, ...cast.off.map(v => v.id)]), down: cast.down && { ...cast.down, key: -1 } };
+  }, [cast]);
+
+  const left = useCallback((visit: Visit) => setCast(c => (c.off.includes(visit) ? { ...c, off: c.off.filter(v => v !== visit), waiting: [...c.waiting, visit.id] } : c)), []);
+
+  // The newest visit to a place comes first, which lets React add and remove birds without moving the one that has the keyboard.
+  const visits = now.wire.flatMap((v): [Visit, Spot][] => [
+    [v, 'wire'],
+    ...(now.down?.slot === v.slot ? [[now.down, 'down'] as [Visit, Spot]] : []),
+    ...now.off.filter(o => o.slot === v.slot).reverse().map((o): [Visit, Spot] => [o, 'off']),
+  ]);
+
+  return (
+    <div className="field">
+      <section className="scene" aria-label="Birds to play">
+        <Pixels className="ridge" rows={RIDGE} colors={{ m: '#93bfcb', s: '#e9f4f6' }} />
+        <div className="wrap intro">
+          <h1>Press a bird to hear it</h1>
+          <p>Another takes its place.{birds.length > 0 && <> All {birds.length} are below.</>}</p>
+        </div>
+        <div className="grass" aria-hidden="true" />
+        <Sheep listening={!!now.down} />
+        <div className="fence" aria-hidden="true" />
+        {visits.map(([visit, spot]) => (
+          <Perch key={visit.key} visit={visit} spot={spot} bird={birds.find(b => b.eBird === visit.id)}
+            status={spot === 'down' ? status : 'idle'} seconds={seconds} press={toggle} left={left} />
+        ))}
+      </section>
+      <NoticeBoard />
+    </div>
   );
 };
 

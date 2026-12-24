@@ -21,40 +21,61 @@
 
 .nzb .bird { position: relative; display: block; width: calc(var(--px) * var(--w)); height: calc(var(--px) * var(--h)); }
 .nzb .bird svg { position: absolute; bottom: 0; left: calc(var(--px) * var(--pad) * -1); }
-.nzb .bird[data-hop='true'] { animation: hop .5s steps(2, jump-none) infinite; }
-@keyframes hop { 0%, 49% { transform: none; } 50%, 100% { transform: translateY(calc(var(--px) * -2)); } }
 
-/* --line is the finish line. --from and --to are the first and last bird, measured from the left and right edges.
-   --wire is the height of the wire they stand on, --drop and --next are the gaps to the two wires below it. --post is how far the finish post stands above it. */
-.nzb .scene { --px: 5px; --line: clamp(76px, 5%, 100px); --from: calc(50% - 350px); --to: calc(50% - 515px); --wire: 198px; --drop: 54px; --next: 46px; --post: 172px;
+/* The first bird stands --edge in from the left and the last one --end in from the right, which leaves room for the notice board. --wire is the height of the wire they stand on, --drop and --next are the gaps to the two wires below it.
+   --grass is the height of the grass and --ground is where the sheep stands on it. --rise is how far above the wire birds fly in. --post is how far along the row of birds a fence post stands and --gap is the distance to the next, which keeps the posts between the birds. --bubble is the width of the speech bubble and --beside is its distance from the singer. */
+.nzb .field { --edge: max(70px, calc(50% - 500px)); --end: max(384px, calc(50% - 500px)); --span: calc(100% - var(--edge) - var(--end)); position: relative; }
+.nzb .scene { --px: 5px; --wire: 250px; --drop: 54px; --next: 46px; --grass: 164px; --ground: 116px; --rise: calc(var(--px) * 20); --post: .75; --gap: calc(var(--span) / 2); --bubble: 346px; --beside: 76px;
   position: relative; height: 500px; overflow: hidden; background: var(--sky); }
-.nzb .ridge { position: absolute; left: 50%; bottom: 84px; --px: 6px; transform: translateX(-50%); }
-.nzb .intro { position: relative; padding-top: 26px; }
+.nzb .ridge { position: absolute; left: 50%; bottom: calc(var(--ground) + 20px); --px: 6px; transform: translateX(-50%); }
+.nzb .intro { position: relative; z-index: 5; padding-top: 26px; }
 .nzb .intro p { margin-top: 6px; }
-.nzb .grass { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #7fb04c; border-top: 5px solid #9cc765; }
-.nzb .fence { --gap: 460px; isolation: isolate; position: absolute; left: 0; right: 0; bottom: 70px; height: calc(var(--wire) - 56px);
+.nzb .grass { position: absolute; left: 0; right: 0; bottom: 0; height: var(--grass); background: #7fb04c; border-top: 5px solid #9cc765; }
+.nzb .fence { isolation: isolate; position: absolute; left: 0; right: 0; bottom: calc(var(--ground) - 10px); height: calc(var(--wire) - var(--ground) + 24px);
   background: linear-gradient(#59636a, #59636a) 0 14px / 100% 3px no-repeat, linear-gradient(#59636a, #59636a) 0 calc(14px + var(--drop)) / 100% 3px no-repeat,
     linear-gradient(#59636a, #59636a) 0 calc(14px + var(--drop) + var(--next)) / 100% 3px no-repeat; }
-.nzb .fence::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 var(--line); background: linear-gradient(90deg, #8a6a4a 10px, #6d5238 10px 15px, transparent 15px) -7px 0 / var(--gap) 100% repeat-x; }
-.nzb .finish { position: absolute; left: var(--line); bottom: 0; width: calc(var(--px) * 6); height: calc(var(--wire) + var(--post)); transform: translateX(-50%); }
-.nzb .post { position: absolute; inset: 0 0 78px; overflow: hidden; }
-.nzb .paint { position: absolute; left: 50%; top: calc(100% - 78px); transform: translateX(-50%); }
-.nzb .sign { position: absolute; left: 50%; top: calc(var(--px) * 3); transform: translateX(-50%); padding: 6px 8px; background: #ffd84d; border: 3px solid var(--ink); --px: 3px; }
-.nzb .sheep { position: absolute; left: calc(var(--line) + 34px); bottom: 8px; }
-.nzb .at { --home: calc(var(--from) + var(--i) * (100% - var(--from) - var(--to))); --at: var(--home); }
-.nzb .at[data-spot='line'] { --at: var(--line); }
-.nzb .at[data-spot='hand'] { --at: calc(var(--home) + var(--x)); }
-.nzb .perch { position: absolute; left: var(--at); bottom: calc(var(--wire) - 34px); z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 0 6px;
-  transform: translateX(-50%); transition: left .4s ease-out, transform .4s ease-out; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.nzb .perch[data-spot='line'] { z-index: 3; }
-.nzb .perch[data-spot='hand'] { z-index: 6; transform: translate(-50%, var(--y)); transition: none; cursor: grabbing; }
+.nzb .fence::before, .nzb .fence::after { content: ''; position: absolute; z-index: -1; top: 0; left: calc(var(--edge) + var(--post) * var(--span) - 7px); width: 100%; height: 100%; background: linear-gradient(90deg, #8a6a4a 10px, #6d5238 10px 15px, transparent 15px) 0 0 / var(--gap) 100% repeat-x; }
+.nzb .fence::after { margin-left: -100%; background-position: 100% 0; }
+.nzb .sheep { --width: calc(var(--px) * 26); position: absolute; left: calc(var(--at) * (100% - var(--width))); bottom: var(--ground); width: var(--width); transition: left linear; }
+.nzb .sheep[data-back='true'] { transform: scaleX(-1); }
+
+/* A visit is one bird's stay. --home is its place on the wire and --land is where it sings on the grass. */
+.nzb .visit { --home: calc(var(--edge) + var(--i) * var(--span)); --land: var(--home); --feet: calc(var(--wire) - 34px); }
+.nzb .perch { position: absolute; left: var(--home); bottom: var(--feet); z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 0 6px;
+  transform: translateX(-50%); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .nzb .tag { min-width: 62px; margin-top: 7px; padding: 1px 8px; font-size: 14px; line-height: 20px; background: #fff; border: 2px solid var(--ink); }
-.nzb .perch:hover .tag, .nzb .perch[data-on='true'] .tag { background: #ffd84d; }
-.nzb .say { position: absolute; left: 0; right: 0; bottom: calc(var(--wire) + 120px); z-index: 5; pointer-events: none; }
-.nzb .say p { position: relative; left: clamp(12px, calc(var(--at) - 173px), calc(100% - 358px)); width: 346px; min-height: 63px; align-content: center; padding: 8px 12px; background: #fff; border: 3px solid var(--ink); font-size: 15px; line-height: 1.35; pointer-events: auto; }
-.nzb .say::before, .nzb .say::after { content: ''; position: absolute; left: var(--at); background: #fff; border: solid var(--ink); }
-.nzb .say::before { top: 100%; width: 16px; height: 9px; margin-left: -8px; border-width: 0 3px 3px; }
-.nzb .say::after { z-index: 1; top: calc(100% - 3px); width: 10px; height: 4px; margin-left: -5px; border: 0; }
+.nzb .perch:hover .tag, .nzb .visit[data-spot='down'] .tag { background: #ffd84d; }
+.nzb .visit[data-moving='true'] .perch { pointer-events: none; }
+.nzb .visit[data-moving='true'] .tag { visibility: hidden; }
+
+/* In from the right, down to the grass, out to the left. The flightless ones run along the fence and jump. */
+.nzb .visit[data-spot='wire'][data-moving='true'] .perch { z-index: 4; animation: in-x var(--ms) cubic-bezier(.2, .6, .4, 1) backwards, fly-in var(--ms) ease-in-out backwards; }
+.nzb .visit[data-spot='wire'][data-moving='true'][data-walks='true'] .perch { animation: run-in var(--ms) linear backwards, jump-in var(--ms) linear backwards; }
+@keyframes in-x { from { left: calc(100% + 90px); } }
+@keyframes fly-in { 0%, 50% { bottom: calc(var(--feet) + var(--rise)); } }
+@keyframes run-in { from { left: calc(100% + 90px); } 72% { left: calc(var(--home) + 24px); } }
+@keyframes jump-in { 0%, 72% { bottom: calc(var(--ground) - 56px); animation-timing-function: cubic-bezier(.3, 1.5, .6, 1); } }
+.nzb .visit[data-spot='down'] .perch { z-index: 3; left: var(--land); bottom: 8px; transition: left var(--ms) ease-out, bottom var(--ms) cubic-bezier(.4, 0, .5, 1); }
+.nzb .visit[data-spot='down'][data-walks='true'] .perch { transition-timing-function: ease-out, cubic-bezier(.5, -.6, .8, .6); }
+.nzb .visit[data-spot='off'] .perch { z-index: 1; left: -110px; bottom: 70px; transition: left var(--ms) cubic-bezier(.4, .1, .9, .8), bottom var(--ms) ease-out; }
+.nzb .visit[data-spot='off'][data-walks='true'] .perch { bottom: 8px; transition: left var(--ms) linear; }
+
+.nzb .say { position: absolute; z-index: 3; bottom: 12px; left: calc(var(--land) + var(--beside) - var(--right) * (var(--bubble) + 2 * var(--beside))); width: var(--bubble); animation: speak 0s .4s backwards; }
+@keyframes speak { from { visibility: hidden; } }
+.nzb .visit[data-spot='off'] .say { visibility: hidden; }
+.nzb .say p { min-height: 66px; align-content: center; padding: 8px 12px; background: #fff; border: 3px solid var(--ink); font-size: 15px; line-height: 1.35; }
+.nzb .say::before, .nzb .say::after { content: ''; position: absolute; background: #fff; }
+.nzb .say::before { left: calc(-10px + var(--right) * 100%); bottom: 34px; width: 20px; height: 16px; border: 3px solid var(--ink); }
+.nzb .say::after { left: calc(3px + var(--right) * (100% - 17px)); bottom: 37px; width: 11px; height: 10px; }
+
+/* The notice board stands midway between the last bird and the side of the page, in front of the fence. On narrower screens it stands on grass of its own below the birds. */
+.nzb .board { position: absolute; z-index: 5; right: calc((var(--end) - 52px) / 2); bottom: 30px; width: 290px; padding-bottom: 72px; transform: translateX(50%); }
+.nzb .board::before { content: ''; position: absolute; inset: 20px 30px 0; background: linear-gradient(90deg, #8a6a4a 10px, #6d5238 10px 15px, transparent 15px calc(100% - 15px), #8a6a4a calc(100% - 15px) calc(100% - 5px), #6d5238 calc(100% - 5px)); }
+.nzb .board-face { position: relative; padding: 9px 12px 12px; background: #fbf8ee; border: solid #8a6a4a; border-width: 10px 10px 5px; box-shadow: 0 5px #6d5238; font-size: 15px; line-height: 1.35; }
+.nzb .board h2 { margin: 0 0 4px; font-size: 18px; }
+.nzb .board li { position: relative; padding-left: 15px; }
+.nzb .board li + li { margin-top: 5px; }
+.nzb .board li::before { content: '–'; position: absolute; left: 0; }
 
 .nzb .search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 22px 0 0; }
 .nzb .search-modes { display: flex; gap: 4px; margin-right: 8px; }
@@ -138,17 +159,24 @@
 .nzb footer a { margin-right: 14px; }
 .nzb footer p + p { margin-top: 6px; }
 
-@media (max-width: 1180px) { .nzb .scene { --from: calc(var(--line) + 150px); --to: 66px; } }
+@media (max-width: 1239px) {
+  .nzb .field { --end: var(--edge); }
+  .nzb .board { position: relative; right: 0; bottom: 0; width: auto; padding: 14px 20px 56px; background: #7fb04c; transform: none; }
+  .nzb .board::before { inset: 40px max(50px, calc(50% - 210px)) 22px; }
+  .nzb .board-face { max-width: 480px; margin: 0 auto; }
+}
 @media (max-width: 1000px) {
   .nzb .sitter { --px: 4px; }
-  .nzb .scene { --px: 4px; --line: 62px; --from: calc(var(--line) + 106px); --to: 50px; }
+  .nzb .field { --edge: 58px; }
+  .nzb .scene { --px: 4px; --bubble: 300px; --beside: 64px; }
   .nzb .cards { grid-template-columns: repeat(2, 1fr); } .nzb .notes { grid-template-columns: 1fr; gap: 0; } .nzb .hello { grid-template-columns: 1fr 1fr; gap: 28px; }
 }
 @media (max-width: 760px) {
   .nzb .site { --px: 3px; }
   .nzb h1 { font-size: 30px; }
-  .nzb .scene { --px: 3px; --line: 50px; --from: calc(var(--line) + 76px); --to: 38px; }
-  .nzb .fence { --gap: 170px; }
+  .nzb .field { --edge: 44px; }
+  .nzb .scene { --px: 3px; --bubble: calc(100% - 102px); --beside: 48px; }
+  .nzb .visit { --land: calc(var(--edge) + var(--right) * var(--span)); }
   .nzb .perch { padding: 0 2px; min-width: 64px; }
   .nzb .tag { min-width: 0; padding: 0 5px; font-size: 13px; }
   .nzb .cards { grid-template-columns: 1fr; }
@@ -165,16 +193,11 @@
   .nzb .band { background: var(--sky); padding-bottom: 24px; }
   .nzb nav a, .nzb footer a { display: inline-block; padding: 6px 0; }
 }
-/* Seven birds side by side would be too small to pick up here, so the last three stand on the second wire. */
+/* Seven birds side by side would be too small to press here, so the last three stand on the second wire. */
 @media (max-width: 600px) {
-  .nzb .scene { height: 508px; --wire: 240px; --drop: 104px; --next: 34px; --post: 122px; --from: calc(var(--line) + 72px); --to: 42px; }
+  .nzb .scene { height: 500px; --wire: 300px; --drop: 104px; --next: 50px; --grass: 132px; --ground: 101px; --post: .8333; --gap: calc(var(--span) * 2 / 3); }
   .nzb .intro { padding-top: 14px; }
-  .nzb .sign { --px: 2px; padding: 5px 7px; }
-  .nzb .at { --home: calc(var(--from) + var(--col) * (100% - var(--from) - var(--to))); }
-  .nzb .perch { bottom: calc(var(--wire) - var(--row) * var(--drop) - 34px); }
-  .nzb .say { bottom: calc(var(--wire) + 72px); }
-  .nzb .say p { left: 12px; width: calc(100% - 24px); }
-  .nzb .say::before, .nzb .say::after { opacity: calc(1 - var(--row)); }
+  .nzb .visit { --home: calc(var(--edge) + var(--col) * var(--span)); --right: var(--col-right) !important; --feet: calc(var(--wire) - var(--row) * var(--drop) - 34px); }
 }
-@media (max-width: 359px) { .nzb h1 { font-size: 25px; } .nzb .scene { --px: 2px; --from: calc(var(--line) + 58px); --to: 34px; } .nzb .say { bottom: calc(var(--wire) + 50px); } }
+@media (max-width: 359px) { .nzb h1 { font-size: 25px; } .nzb .scene { --px: 2px; } }
 @media (prefers-reduced-motion: reduce) { .nzb * { animation: none !important; transition: none !important; } }
