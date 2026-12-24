@@ -45,12 +45,12 @@ const BirdPage: React.FC = () => {
         <div className="wrap hello">
           <div className="frame">
             {SPRITES[eBird] && <span className="sitter"><Singer id={eBird} on={singing === eBird && status === 'playing'} /></span>}
-            <Photo bird={bird} index={shown} width={460} height={307} large className={photo && photo.h > photo.w ? 'tall' : undefined} />
+            <Photo bird={bird} index={shown} width={460} height={307} large focus={photo?.focus} className={photo && photo.h > photo.w ? 'tall' : undefined} />
             {photo && <p className="credit">Photo <Credits of={photo} /></p>}
             {photos > 1 && (
               <div className="thumbs">
                 {Array.from({ length: photos }, (_, i) => (
-                  <button key={i} type="button" aria-label={`Photo ${i + 1}`} aria-pressed={i === shown} onClick={() => pick(i)}><Photo bird={bird} index={i} width={66} height={44} alt="" /></button>
+                  <button key={i} type="button" aria-label={`Photo ${i + 1}`} aria-pressed={i === shown} onClick={() => pick(i)}><Photo bird={bird} index={i} focus={media?.photos[i]?.focus} width={66} height={44} alt="" /></button>
                 ))}
               </div>
             )}

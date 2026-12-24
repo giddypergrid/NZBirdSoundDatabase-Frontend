@@ -20,11 +20,11 @@ const LegalPage: React.FC = () => {
           <h2>Credits and licences</h2>
           <p>
             Photos come from people who share their sightings on <a href="https://www.inaturalist.org/">iNaturalist</a> and <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> under
-            Creative Commons licences. The photographer, licence and original page are named under the photo on the bird’s own page. Photos were made smaller to load faster.
+            Creative Commons licences. The photographer, licence and original page are named under the photo on the bird’s own page. Photos were made smaller to load faster, and a few were cropped.
           </p>
           <p>
             Sound clips come from the <a href="https://www.doc.govt.nz/nature/native-animals/birds/bird-songs-and-calls/">Department of Conservation</a> (Crown copyright, CC BY 4.0) and from
-            recordists on iNaturalist and Wikimedia Commons. Each clip names its recordist, licence and source on the bird’s page. Clips were cut shorter, faded at the ends and brought to an even loudness.
+            recordists on iNaturalist and Wikimedia Commons, with a few from the field recordings named below. Each clip names its recordist, licence and source on the bird’s page. Clips were cut shorter, faded at the ends and brought to an even loudness.
           </p>
           <p>
             Many of these licences allow non-commercial use only. Follow the link beside a photo or clip before you reuse it.

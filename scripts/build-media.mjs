@@ -1,6 +1,6 @@
 // Copies the checked photos and clips into public/birds and writes the small index the pages read.
-//   node scripts/build-media.mjs <photos site folder> <audio site folder>
-// Each folder holds the files plus photos.json, or clips.json and new_species.json.
+//   node scripts/build-media.mjs <photos folder> <audio folder>
+// The photos folder holds bird_pic/ and manifest.json. The audio folder holds clips/, clips.json and new_species.json.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,9 +11,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public', 'birds');
 const read = file => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null);
 
-const photos = read(join(photoDir, 'photos.json')) ?? {};
+const photos = read(join(photoDir, 'manifest.json')) ?? {};
 const clips = read(join(audioDir, 'clips.json')) ?? {};
 const added = read(join(audioDir, 'new_species.json')) ?? [];
+
+// A second copy of the skylark, which the site leaves out.
+delete photos.brnsku3;
+delete clips.brnsku3;
 
 rmSync(out, { recursive: true, force: true });
 const problems = [];
@@ -27,15 +31,16 @@ const copy = (from, to) => {
 
 const index = {};
 for (const code of [...new Set([...Object.keys(photos), ...Object.keys(clips)])].sort()) {
+  if (!photos[code]?.photos.length && !clips[code]?.length) continue;
   const dir = join(out, code);
   mkdirSync(dir, { recursive: true });
   const info = { photos: [], clips: [] };
-  for (const p of photos[code] ?? []) {
+  for (const p of photos[code]?.photos ?? []) {
     const n = info.photos.length;
-    if (!p.by || !p.lic) problems.push(`no credit for ${code} photo ${p.file}`);
-    const from = join(photoDir, 'photos', code);
-    if (copy(join(from, p.file), join(dir, `${n}.jpg`)) && copy(join(from, `t${p.file}`), join(dir, `t${n}.jpg`)))
-      info.photos.push({ w: p.w, h: p.h, by: p.by, lic: p.lic, licUrl: p.licUrl, src: p.src });
+    if (!p.photographer || !p.licence || !p.source_url) problems.push(`no credit for ${code} photo ${p.index}`);
+    const from = join(photoDir, 'bird_pic', code);
+    if (copy(join(from, `${p.index}.jpg`), join(dir, `${n}.jpg`)) && copy(join(from, 'thumb', `${p.index}.jpg`), join(dir, `t${n}.jpg`)))
+      info.photos.push({ w: p.width, h: p.height, focus: p.focus ?? [0.5, 0.5], by: p.photographer, lic: p.licence, licUrl: p.licence_url, src: p.source_url });
   }
   for (const c of clips[code] ?? []) {
     const n = info.clips.length;
@@ -44,7 +49,7 @@ for (const code of [...new Set([...Object.keys(photos), ...Object.keys(clips)])]
       info.clips.push({ label: c.label, secs: c.secs, by: c.by, lic: c.lic, licUrl: c.licUrl, src: c.src });
   }
   writeFileSync(join(dir, 'info.json'), JSON.stringify(info));
-  index[code] = [info.photos.length, info.clips.length];
+  index[code] = [info.photos.length, info.clips.length, ...(info.photos[0]?.focus ?? [])];
 }
 
 // A new species needs a photo and a clip to be listed.

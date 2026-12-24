@@ -11,7 +11,7 @@ import { Bird, ClassifyPrediction } from 'types/bird';
 
 const EXTENSIONS = ['.wav', '.flac', '.mp3', '.ogg', '.m4a'];
 const MAX_SECS = 60;
-const SAMPLE = 'tui1';
+const SAMPLE = 'morepo2';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -128,7 +128,7 @@ const MatchPage: React.FC = () => {
     try {
       const r = await fetch(clipUrl(SAMPLE));
       if (!r.ok) throw new Error();
-      const f = new File([await r.blob()], 'tui-sample.mp3', { type: 'audio/mpeg' });
+      const f = new File([await r.blob()], 'morepork-sample.mp3', { type: 'audio/mpeg' });
       take(f);
       match(f);
     } catch { setError('The sample did not load. Try again.'); }
@@ -161,7 +161,7 @@ const MatchPage: React.FC = () => {
                 <button type="button" className="play big" disabled={busy || mic === 'recording'} onClick={() => match(file)}>{busy ? 'Matching' : 'Match it'}</button>
               </div>
             )}
-            {!file && mic === 'idle' && clipCount(SAMPLE) > 0 && <p>No bird nearby? <button type="button" className="linkish" onClick={sample}>Try it with a tūī</button></p>}
+            {!file && mic === 'idle' && clipCount(SAMPLE) > 0 && <p>No bird nearby? <button type="button" className="linkish" onClick={sample}>Try it with a morepork</button></p>}
             {error && <p className="alert" role="alert">{error}</p>}
           </div>
           <div className="judge" aria-hidden="true"><Singer id="morepo2" on={busy || mic === 'recording'} /></div>
