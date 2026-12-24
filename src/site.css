@@ -37,7 +37,17 @@
 .nzb .fence::before, .nzb .fence::after { content: ''; position: absolute; z-index: -1; top: 0; left: calc(var(--edge) + var(--post) * var(--span) - 7px); width: 100%; height: 100%; background: linear-gradient(90deg, #8a6a4a 10px, #6d5238 10px 15px, transparent 15px) 0 0 / var(--gap) 100% repeat-x; }
 .nzb .fence::after { margin-left: -100%; background-position: 100% 0; }
 .nzb .sheep { --width: calc(var(--px) * 26); position: absolute; left: calc(var(--at) * (100% - var(--width))); bottom: var(--ground); width: var(--width); transition: left linear; }
-.nzb .sheep[data-back='true'] { transform: scaleX(-1); }
+.nzb .sheep[data-back='true'], .nzb .sheep[data-back='true'] .sheep-z { transform: scaleX(-1); }
+.nzb .sheep[data-mood='hop'] svg, .nzb .sheep[data-mood='start'] svg { animation: sheep-hop .26s; }
+.nzb .sheep[data-mood='land'] svg { transform: translateY(var(--px)); }
+.nzb .sheep[data-mood='listen'] svg { animation: sheep-nod .8s step-end infinite; }
+.nzb .sheep[data-mood='sleep'] svg:first-child { animation: sheep-nod 2.4s step-end infinite; }
+.nzb .sheep-z { position: absolute; right: 0; animation: sheep-z 2.4s linear infinite; }
+@keyframes sheep-hop { 50% { transform: translateY(calc(var(--px) * -2)); } }
+@keyframes sheep-nod { 50% { transform: translateY(var(--px)); } }
+@keyframes sheep-z { from { bottom: calc(var(--px) * 9); } 60% { opacity: 1; } to { bottom: calc(var(--px) * 15); opacity: 0; } }
+/* An empty mark where a bird sings. Its width is how far from the bird the sheep stops. */
+.nzb .sheep-spot { position: absolute; left: var(--land); width: calc(var(--px) * 8); }
 
 /* A visit is one bird's stay. --home is its place on the wire and --land is where it sings on the grass. */
 .nzb .visit { --home: calc(var(--edge) + var(--i) * var(--span)); --land: var(--home); --feet: calc(var(--wire) - 34px); }
@@ -177,6 +187,7 @@
   .nzb .field { --edge: 44px; }
   .nzb .scene { --px: 3px; --bubble: calc(100% - 102px); --beside: 48px; }
   .nzb .visit { --land: calc(var(--edge) + var(--right) * var(--span)); }
+  .nzb .sheep-spot { width: calc(var(--px) * 2); }
   .nzb .perch { padding: 0 2px; min-width: 64px; }
   .nzb .tag { min-width: 0; padding: 0 5px; font-size: 13px; }
   .nzb .cards { grid-template-columns: 1fr; }

@@ -102,6 +102,7 @@ const Perch: React.FC<PerchProps> = ({ visit, spot, bird, status, seconds, press
         <Singer id={id} on={status === 'playing'} moving={moving} />
         <span className="tag">{status === 'playing' ? clock(seconds) : NAMES[id]}</span>
       </button>
+      {spot === 'down' && <i className="sheep-spot" />}
       {spot !== 'wire' && bird && (
         <div className="say" role="status">
           <p>
@@ -144,7 +145,7 @@ const Scene: React.FC<{ birds: Bird[] }> = ({ birds }) => {
           <p>Another takes its place.{birds.length > 0 && <> All {birds.length} are below.</>}</p>
         </div>
         <div className="grass" aria-hidden="true" />
-        <Sheep listening={!!now.down} />
+        <Sheep singer={now.down} />
         <div className="fence" aria-hidden="true" />
         {visits.map(([visit, spot]) => (
           <Perch key={visit.key} visit={visit} spot={spot} bird={birds.find(b => b.eBird === visit.id)}
