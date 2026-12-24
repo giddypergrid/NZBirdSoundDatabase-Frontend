@@ -1,224 +1,61 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Mail } from 'lucide-react';
-import DefaultHeader from 'staticComponents/DefaultHeader';
-import Footer from 'staticComponents/Footer';
+import Shell, { usePage } from 'components/Shell';
+
+const DATASET = 'https://www.kaggle.com/datasets/ollypowell/new-zealand-bird-sound';
+const EMAIL = 'sunziyuan000@gmail.com';
 
 const LegalPage: React.FC = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } else {
-      window.scrollTo({ top: 0 });
-    }
-  }, [location]);
+  const { hash } = useLocation();
+  usePage('Credits, privacy and contact, NZ Bird Sound Database');
+  useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView(); }, [hash]);
 
   return (
-    <div className="min-h-screen bg-paper flex flex-col">
-      <DefaultHeader />
+    <Shell>
+      <div className="wrap prose">
+        <h1>Credits, privacy and contact</h1>
+        <p className="jump"><a href="#data">Credits and licences</a> <a href="#privacy">Privacy</a> <a href="#terms">Terms</a> <a href="#contact">Contact</a></p>
 
-      <main className="flex-1 py-16">
-        <div className="max-w-3xl mx-auto px-6 text-ink/80">
-          <h1 className="text-3xl md:text-4xl font-bold text-ink mb-2">
-            Legal & Contact
-          </h1>
-          <p className="text-sm text-subtle mb-10">
-            New Zealand Bird Sound Database
+        <section id="data">
+          <h2>Credits and licences</h2>
+          <p>
+            Photos come from people who share their sightings on <a href="https://www.inaturalist.org/">iNaturalist</a> and <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> under
+            Creative Commons licences. The photographer, licence and original page are named under the photo on the bird’s own page. Photos were made smaller to load faster.
           </p>
-          <section id="privacy" className="scroll-mt-24 mb-14">
-            <h2 className="text-2xl font-semibold text-ink mb-4">
-              Privacy policy
-            </h2>
-            <p className="mb-3">
-              This website is a non-commercial educational project. We do not
-              collect personal information, we do not run analytics, and we do
-              not share any data with third parties.
-            </p>
-            <p className="mb-3">
-              When you upload an audio recording to identify a bird, the file
-              is sent to our server only for the purpose of running the
-              classification model. We do not retain uploaded recordings.
-            </p>
-            <p>
-              Bird images shown on the site are fetched live from third-party
-              sources. Requests to those sources are made by your browser and
-              are subject to their own privacy policies.
-            </p>
-          </section>
+          <p>
+            Sound clips come from the <a href="https://www.doc.govt.nz/nature/native-animals/birds/bird-songs-and-calls/">Department of Conservation</a> (Crown copyright, CC BY 4.0) and from
+            recordists on iNaturalist and Wikimedia Commons. Each clip names its recordist, licence and source on the bird’s page. Clips were cut shorter, faded at the ends and brought to an even loudness.
+          </p>
+          <p>
+            Many of these licences allow non-commercial use only. Follow the link beside a photo or clip before you reuse it.
+          </p>
+          <p>
+            The matching model learned from <a href={DATASET}>New Zealand Wildlife Short Sound Crops</a> by Olly Powell, published on Kaggle on behalf of the Department of Conservation
+            under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Part of that set was cut from <a href="https://xeno-canto.org/">xeno-canto</a> recordings, which carry their own licences.
+          </p>
+          <p>
+            The code is on GitHub, <a href="https://github.com/giddypergrid/NZBirdSoundDatabase-Frontend">website</a> and <a href="https://github.com/giddypergrid/NZBirdSoundDatabase-Backend">server</a>.
+          </p>
+        </section>
 
-          <section id="terms" className="scroll-mt-24 mb-14">
-            <h2 className="text-2xl font-semibold text-ink mb-4">
-              Terms of service
-            </h2>
-            <p className="mb-3">
-              The content on this site is provided for educational and research
-              purposes only. Species identification results are produced by a
-              machine learning model and may be incorrect; they should not be
-              used as a substitute for expert ornithological advice.
-            </p>
-            <p className="mb-3">
-              You agree not to use the service to upload unlawful content or to
-              attempt to disrupt the service for other users.
-            </p>
-            <p>
-              The site is provided "as is" without warranties of any kind. We
-              may change or discontinue the service at any time.
-            </p>
-          </section>
+        <section id="privacy">
+          <h2>Privacy</h2>
+          <p>This is a non-commercial educational project. It has no accounts, no analytics, no advertising, no cookies and no browser storage.</p>
+          <p>When you match a sound, the recording goes to the server for that one job and is not kept.</p>
+        </section>
 
-          <section id="cookies" className="scroll-mt-24 mb-14">
-            <h2 className="text-2xl font-semibold text-ink mb-4">
-              Cookie settings
-            </h2>
-            <p className="mb-3">
-              This site does not set any tracking or advertising cookies. We
-              use one small piece of local browser storage to remember that you
-              have dismissed the cookie notice, so it doesn't reappear on every
-              page load.
-            </p>
-            <p className="mb-3">
-              No personal data is stored in this entry and it never leaves your
-              device. You can clear it at any time by clearing your browser
-              site data for this domain.
-            </p>
-            <button
-              onClick={() => {
-                try {
-                  localStorage.removeItem('cookieConsent');
-                } catch {}
-                window.location.reload();
-              }}
-              className="text-sm px-4 py-2 rounded-md border border-hair-strong text-ink hover:bg-card-2 transition-colors"
-            >
-              Reset cookie notice
-            </button>
-          </section>
+        <section id="terms">
+          <h2>Terms</h2>
+          <p>The site is for learning and research. A computer model makes the matches and it can be wrong, so ask an expert when the answer matters.</p>
+          <p>Please do not upload unlawful content or try to disrupt the service. The site comes as it is, without warranty, and may change or close.</p>
+        </section>
 
-          <section id="data" className="scroll-mt-24 mb-14">
-            <h2 className="text-2xl font-semibold text-ink mb-4">
-              Data source & license
-            </h2>
-            <p className="mb-3">
-              The bird audio used by this site comes from the{' '}
-              <a
-                href="https://www.kaggle.com/datasets/ollypowell/new-zealand-bird-sound"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand underline hover:text-brand-600"
-              >
-                New Zealand Wildlife Short Sound Crops
-              </a>{' '}
-              dataset on Kaggle by <strong>Olly Powell</strong>, published on
-              behalf of the{' '}
-              <a
-                href="https://www.doc.govt.nz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand underline hover:text-brand-600"
-              >
-                New Zealand Department of Conservation – Te Papa Atawhai
-              </a>
-              . It contains roughly 290,000 short labelled audio crops
-              covering about 77 bird species plus the Tree Weta.
-            </p>
-            <p className="mb-3">
-              The dataset is published under the{' '}
-              <a
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand underline hover:text-brand-600"
-              >
-                Creative Commons Attribution 4.0 International (CC BY 4.0)
-              </a>{' '}
-              license and is marked as freely accessible on Kaggle. Under
-              CC BY 4.0 you are free to:
-            </p>
-            <ul className="list-disc pl-6 mb-3 space-y-1">
-              <li>
-                <strong>Share</strong> — copy and redistribute the material in
-                any medium or format.
-              </li>
-              <li>
-                <strong>Adapt</strong> — remix, transform, and build upon the
-                material for any purpose, including commercially.
-              </li>
-            </ul>
-            <p className="mb-3">
-              The only requirement is <strong>attribution</strong>: you must
-              give appropriate credit to the creator, link to the license, and
-              indicate if changes were made.
-            </p>
-            <p className="mb-4 text-sm text-subtle">
-              Suggested citation: Powell, O. (2024).{' '}
-              <em>New Zealand Wildlife Short Sound Crops</em>. Kaggle, on
-              behalf of the NZ Department of Conservation. Licensed under
-              CC BY 4.0.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="https://www.kaggle.com/datasets/ollypowell/new-zealand-bird-sound"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand text-white font-medium hover:bg-brand-600 transition-colors"
-              >
-                Download on Kaggle
-              </a>
-              <a
-                href="https://creativecommons.org/licenses/by/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-hair-strong text-ink hover:bg-card-2 transition-colors"
-              >
-                View CC BY 4.0 license
-              </a>
-              <a
-                href="https://github.com/giddypergrid/NZBirdSoundDatabase-Backend"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-hair-strong text-ink hover:bg-card-2 transition-colors"
-              >
-                View backend source on GitHub
-              </a>
-            </div>
-            <p className="mt-4 text-sm text-subtle">
-              This website's backend source code is open and available at{' '}
-              <a
-                href="https://github.com/giddypergrid/NZBirdSoundDatabase-Backend"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand underline hover:text-brand-600"
-              >
-                github.com/giddypergrid/NZBirdSoundDatabase-Backend
-              </a>
-              .
-            </p>
-          </section>
-
-          <section id="contact" className="scroll-mt-24 mb-14">
-            <h2 className="text-2xl font-semibold text-ink mb-4">Contact</h2>
-            <p className="mb-4">
-              Questions, feedback or takedown requests are welcome.
-            </p>
-            <a
-              href="mailto:sunziyuan000@gmail.com"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand text-white font-medium hover:bg-brand-600 transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              sunziyuan000@gmail.com
-            </a>
-          </section>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>Questions, corrections and takedown requests are welcome at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        </section>
+      </div>
+    </Shell>
   );
 };
 

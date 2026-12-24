@@ -8,25 +8,6 @@ export interface Bird {
   description: string | null;
   sound_description: string | null;
   naughty_description: string | null;
-  created_at: string;        // ISO datetime
-  updated_at: string;
-}
-
-export interface BirdSound {
-  id: number;
-  filename: string;
-  eBird: string;
-  secondary_labels: string[];
-  station: string | null;
-  recording_mode: string | null;
-  recording_datetime: string | null;  // ISO datetime
-  file_type: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface BirdSoundFilename {
-  filename: string;
 }
 
 export interface PaginatedResponse<T> {
@@ -41,13 +22,6 @@ export interface BirdListParams {
   random?: boolean;
   quantity?: number;   // -1 = no pagination, dump all
   page?: number;
-}
-
-export interface BirdSoundFilterParams {
-  station?: string;
-  recording_mode?: string;
-  start_time?: string;   // ISO datetime
-  end_time?: string;     // ISO datetime
 }
 
 // ==================== Classify Types ====================

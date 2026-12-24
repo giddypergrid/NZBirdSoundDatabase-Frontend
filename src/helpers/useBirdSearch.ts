@@ -2,6 +2,9 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { Bird, SearchByDescriptionHit } from 'types/bird';
 import { searchApi } from 'services/api';
 
+/** Lower case without macrons, so tui finds tūī. */
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 export type SearchMode = 'name' | 'description';
 
 /**
@@ -33,10 +36,10 @@ export const useBirdSearch = (allBirds: Bird[]) => {
     if (!searchQuery) return allBirds;
 
     if (activeMode === 'name') {
-      const q = searchQuery.toLowerCase();
-      return allBirds.filter(b => b.common_name.toLowerCase().includes(q));
+      const q = plain(searchQuery);
+      return allBirds.filter(b => plain(`${b.common_name} ${b.scientific_name} ${b.extra_name ?? ''}`).includes(q));
     }
-    // description mode: order by semanticEBi {rdIds, keep only birds we have data for
+    // description mode: order by semanticEBirdIds, keep only birds we have data for
     if (semanticEBirdIds.length === 0 && activeMode === "description") return [];
     const eBirdToBird = new Map(allBirds.map(b => [b.eBird, b]));
     return semanticEBirdIds
