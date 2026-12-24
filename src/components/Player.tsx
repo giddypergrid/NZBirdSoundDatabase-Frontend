@@ -9,14 +9,10 @@ type State = { eBird: string; clip: number; status: Status; seconds: number };
 type Player = State & {
   /** Start, or stop if this one is already on. */
   toggle: (eBird: string, clip?: number) => void;
-  /** Start from the beginning, whatever was playing. */
-  start: (eBird: string, clip?: number) => void;
-  /** Download ahead of time, so `start` has no wait. */
-  prepare: (eBird: string, clip?: number) => void;
 };
 
 const IDLE: State = { eBird: '', clip: 0, status: 'idle', seconds: 0 };
-const PlayerContext = createContext<Player>({ ...IDLE, toggle: () => {}, start: () => {}, prepare: () => {} });
+const PlayerContext = createContext<Player>({ ...IDLE, toggle: () => {} });
 export const usePlayer = () => useContext(PlayerContext);
 
 export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -34,10 +30,6 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     el.addEventListener('timeupdate', tick);
     el.addEventListener('ended', end);
     return () => el.pause();
-  }, []);
-
-  const prepare = useCallback((eBird: string, clip = 0) => {
-    if (clip < clipCount(eBird)) fetch(clipUrl(eBird, clip)).catch(() => {});
   }, []);
 
   // Phones allow sound only while the tap is being handled, so `play` is called straight away with no wait before it.
@@ -64,7 +56,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setState(IDLE);
   }, [start]);
 
-  const value = useMemo(() => ({ ...state, toggle, start, prepare }), [state, toggle, start, prepare]);
+  const value = useMemo(() => ({ ...state, toggle }), [state, toggle]);
   return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;
 };
 

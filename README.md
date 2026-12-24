@@ -2,7 +2,7 @@
 
 **Live at [nzbirddatabase.com](https://nzbirddatabase.com)**
 
-The React client. Drag a pixel bird past the finish post and it sings. Browse the birds, play a few
+The React client. Press a pixel bird and it sings while another takes its place. Browse the birds, play a few
 good clips of each, record or upload a sound to have a model match it, or describe a bird in plain
 words and get ranked matches.
 
