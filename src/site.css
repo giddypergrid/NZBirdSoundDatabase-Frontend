@@ -140,6 +140,7 @@
 
 @media (max-width: 1180px) { .nzb .scene { --from: calc(var(--line) + 150px); --to: 66px; } }
 @media (max-width: 1000px) {
+  .nzb .sitter { --px: 4px; }
   .nzb .scene { --px: 4px; --line: 62px; --from: calc(var(--line) + 106px); --to: 50px; }
   .nzb .cards { grid-template-columns: repeat(2, 1fr); } .nzb .notes { grid-template-columns: 1fr; gap: 0; } .nzb .hello { grid-template-columns: 1fr 1fr; gap: 28px; }
 }

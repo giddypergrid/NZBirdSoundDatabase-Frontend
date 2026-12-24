@@ -112,8 +112,9 @@ const Scene: React.FC<{ birds: Bird[] }> = ({ birds }) => {
     if (e.type === 'pointerup') drag(e);
     grip.current = null;
     setHeld('');
-    if (!g.moved || e.type !== 'pointerup') return;
+    // The click that ends a drag comes right after this, so wait for it before accepting presses again.
     setTimeout(() => { dragged.current = false; });
+    if (!g.moved || e.type !== 'pointerup') return;
     if (g.ready) setCrossed('');
     // Browsers refuse sound during a first touch drag and allow it as the finger lifts, so ask again here.
     if (active === g.id && status !== 'playing') start(g.id);
