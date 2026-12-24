@@ -1,0 +1,272 @@
+[
+ {
+  "eBird": "auitea1",
+  "common_name": "Auckland Island Teal",
+  "scientific_name": "Anas aucklandica",
+  "extra_name": "Teal",
+  "description": "The Auckland Island Teal (tētē kākāriki) is a small brown duck found only on the subantarctic Auckland Islands, south of the mainland. It once lived across the whole group and now survives on the islands that have no introduced predators.",
+  "sound_description": "Males give a soft trill as an alarm or a claim to territory. Females answer with a rasping growl and a fast, high quack.",
+  "naughty_description": "a homebody duck who picked the windiest address in the country"
+ },
+ {
+  "eBird": "nezpig3",
+  "common_name": "Chatham Island Pigeon",
+  "scientific_name": "Hemiphaga chathamensis",
+  "extra_name": "Pigeon",
+  "description": "The Chatham Island Pigeon (parea) is the big cousin of the kererū and lives only in the Chatham Islands. It is about 20 percent heavier than the mainland bird and has a red bill with an orange tip. Today it breeds only on Chatham Island itself.",
+  "sound_description": "A quiet territorial call given between perches. Nestlings squeak softly when they beg for food.",
+  "naughty_description": "a heavyweight berry inspector who tests branches by breaking them"
+ },
+ {
+  "eBird": "chaoys1",
+  "common_name": "Chatham Island Oystercatcher",
+  "scientific_name": "Haematopus chathamensis",
+  "extra_name": "Oystercatcher",
+  "description": "The Chatham Island Oystercatcher (tōrea tai) is a stocky black and white wader found only on the shores of the Chatham Islands. About 310 to 325 birds were counted in 2004. Pairs hold stretches of rocky coast and sandy beach and defend them loudly.",
+  "sound_description": "A fast, high piping used to hold territory and to court, with piercing screeches when disturbed.",
+  "naughty_description": "a beachfront landlord blowing a whistle at trespassers"
+ },
+ {
+  "eBird": "hutshe1",
+  "common_name": "Hutton's Shearwater",
+  "scientific_name": "Puffinus huttoni",
+  "extra_name": "Shearwater",
+  "description": "Hutton's Shearwater (Kaikōura tītī) is a brown and white seabird that nests high in the Seaward Kaikōura Mountains, at 1,200 to 1,800 metres. It breeds only on mainland New Zealand and flies between the snow line and the sea. A second colony was started on the Kaikōura Peninsula by moving chicks there.",
+  "sound_description": "A loud cackle at the breeding colony.",
+  "naughty_description": "a seabird who insists on an alpine bedroom and a very long commute"
+ },
+ {
+  "eBird": "wespet1",
+  "common_name": "Westland Petrel",
+  "scientific_name": "Procellaria westlandica",
+  "extra_name": "Petrel",
+  "description": "The Westland Petrel (tāiko) is a large, stocky black seabird that breeds only in low forested hills near Punakaiki on the West Coast. It was described by Robert Falla in 1946. Outside the nest it ranges through the seas around both main islands.",
+  "sound_description": "Colonies are loudest in the weeks before nesting, when the birds are courting.",
+  "naughty_description": "a goth sailor who yells through the forest until someone marries him"
+ },
+ {
+  "eBird": "batgod",
+  "common_name": "Bar-tailed Godwit",
+  "scientific_name": "Limosa lapponica",
+  "extra_name": "Godwit",
+  "description": "The Bar-tailed Godwit (kuaka) is a long-legged wader with a long, slightly upturned bill for pulling worms and shellfish from mudflats. Alaskan birds fly to New Zealand without stopping, the longest known non-stop flight of any bird. Tens of thousands spend the summer on our harbours.",
+  "sound_description": "Nine different calls have been described, rising and falling in pitch, along with a song given in flight over the breeding grounds.",
+  "naughty_description": "a non-stop flyer who still has no air points"
+ },
+ {
+  "eBird": "redkno",
+  "common_name": "Red Knot",
+  "scientific_name": "Calidris canutus",
+  "extra_name": "Knot",
+  "description": "The Red Knot (huahou) is a medium-sized wader that breeds in the far Arctic. The birds seen here come from Chukotka in eastern Siberia and spend the northern winter in Australia and New Zealand. They feed on hard-shelled molluscs.",
+  "sound_description": "Single birds rarely call while feeding. Flocks give a low, one-note 'knutt' in flight, and migrating birds a two-note 'knuup-knuup'.",
+  "naughty_description": "a round little globetrotter who swallows clams whole"
+ },
+ {
+  "eBird": "blknod",
+  "common_name": "Black Noddy",
+  "scientific_name": "Anous minutus",
+  "extra_name": "Noddy",
+  "description": "The Black Noddy is a small dark tern with a neat white cap. In New Zealand it breeds in good numbers on the Kermadec Islands and rarely strays to the mainland.",
+  "sound_description": "Chatters in flight, rattles when alarmed, and croaks at intruders.",
+  "naughty_description": "a sooty little waiter in a clean white cap, nodding at the customers"
+ },
+ {
+  "eBird": "sooter1",
+  "common_name": "Sooty Tern",
+  "scientific_name": "Onychoprion fuscatus",
+  "extra_name": "Tern",
+  "description": "The Sooty Tern is a black and white tern of the tropical oceans that can stay in the air for years, landing only to breed. It nests in large numbers on the Kermadec Islands and is sometimes blown to the North Island by storms.",
+  "sound_description": "A loud, piercing 'wide-a-wake', which gave it the nickname wideawake tern.",
+  "naughty_description": "an insomniac who shouts 'wide awake' at the whole island"
+ },
+ {
+  "eBird": "rettro",
+  "common_name": "Red-tailed Tropicbird",
+  "scientific_name": "Phaethon rubricauda",
+  "extra_name": "Tropicbird",
+  "description": "The Red-tailed Tropicbird (amokura) is a white seabird of the warm Indian and Pacific Oceans with a black eye mask, a red bill and two long red tail streamers. It breeds on the Kermadec Islands. Courting birds fly large circles over the sea.",
+  "sound_description": "A low growl when defending the nest. Chicks chatter over and over when a parent is near.",
+  "naughty_description": "a show-off trailing two red ribbons and refusing to walk anywhere"
+ },
+ {
+  "eBird": "cappet",
+  "common_name": "Cape Petrel",
+  "scientific_name": "Daption capense",
+  "extra_name": "Petrel",
+  "description": "The Cape Petrel (karetai hurukoko) is a chunky seabird of the Southern Ocean with a chequered black and white back. It nests in loose colonies on the Snares, Bounty, Antipodes, Auckland and Campbell Islands, and at the Chathams.",
+  "sound_description": "Adults cluck at the nest, and feeding flocks squabble noisily over scraps behind boats.",
+  "naughty_description": "a flying chessboard arguing over fish and chips"
+ },
+ {
+  "eBird": "wetshe",
+  "common_name": "Wedge-tailed Shearwater",
+  "scientific_name": "Ardenna pacifica",
+  "extra_name": "Shearwater",
+  "description": "The Wedge-tailed Shearwater is a slim, dark seabird of the tropical Indian and Pacific Oceans. In New Zealand it nests in burrows on the Kermadec Islands.",
+  "sound_description": "A long moan made while breathing in and out. Pairs moan together to keep their bond and warn off others. Its Hawaiian name means moaning petrel.",
+  "naughty_description": "a full-time moaner who has turned complaining into a duet"
+ },
+ {
+  "eBird": "sooshe",
+  "common_name": "Sooty Shearwater",
+  "scientific_name": "Ardenna grisea",
+  "extra_name": "Shearwater",
+  "description": "The Sooty Shearwater (tītī) is the main muttonbird of New Zealand, a dark brown seabird that nests in burrows on islands and headlands around the coast. Māori have a long tradition of harvesting the chicks. Birds cross the Pacific each year after breeding.",
+  "sound_description": "Loud coos and croaks from the burrows at night. At sea the birds are mostly silent.",
+  "naughty_description": "a night-shift crooner singing from a hole in the ground"
+ },
+ {
+  "eBird": "shtshe",
+  "common_name": "Short-tailed Shearwater",
+  "scientific_name": "Ardenna tenuirostris",
+  "extra_name": "Shearwater",
+  "description": "The Short-tailed Shearwater is a dark seabird that nests in burrows on islands off southern Australia and is the most abundant seabird in Australian waters. It migrates to the North Pacific. It is often found along New Zealand coasts between October and January.",
+  "sound_description": "Calls at the colony after dark, from the burrows and in flight.",
+  "naughty_description": "a globetrotting muttonbird who only drops in for the summer holidays"
+ },
+ {
+  "eBird": "brnnod",
+  "common_name": "Brown Noddy",
+  "scientific_name": "Anous stolidus",
+  "extra_name": "Noddy",
+  "description": "The Brown Noddy is the largest of the noddies, a chocolate-brown tern of warm oceans around the world. It is a newcomer here, with about 25 pairs found nesting on Curtis Island in the Kermadecs in 1989.",
+  "sound_description": "A low, rough 'cah', a bit like a young crow.",
+  "naughty_description": "a brown-suited gentleman who agrees with whatever you say"
+ },
+ {
+  "eBird": "gubter2",
+  "common_name": "Gull-billed Tern",
+  "scientific_name": "Gelochelidon nilotica",
+  "extra_name": "Tern",
+  "description": "The Gull-billed Tern is a pale tern with a thick black bill, seen on estuaries, marshes and wet fields. It is a recent settler in New Zealand, first recorded breeding at Awarua Bay in Southland in December 2019.",
+  "sound_description": "A short, clear 'ker-wik'.",
+  "naughty_description": "a tern who borrowed a gull's nose and moved to Southland"
+ },
+ {
+  "eBird": "eabowl1",
+  "common_name": "Barn Owl",
+  "scientific_name": "Tyto javanica",
+  "extra_name": "Owl",
+  "description": "The Barn Owl is a pale owl with a white, heart-shaped face that hunts at night over open country. It reached New Zealand on its own, breeding was confirmed near Kaitaia in 2008, and it is now well established in Northland.",
+  "sound_description": "A long, harsh screech. The male's is high and shaky, the female's lower and rougher.",
+  "naughty_description": "a heart-faced ghost who screams on the first date"
+ },
+ {
+  "eBird": "manduc1",
+  "common_name": "Australian Wood Duck",
+  "scientific_name": "Chenonetta jubata",
+  "extra_name": "Duck",
+  "description": "The Australian Wood Duck is a grey duck with a brown head that looks like a small goose and grazes on grass. It is a recent settler from Australia, and a few pairs now breed here.",
+  "sound_description": "Females give a loud, rising, croaky 'gnow'. Males make the same call shorter, smoother and higher.",
+  "naughty_description": "a duck who identifies as a tiny lawn-mowing goose"
+ },
+ {
+  "eBird": "gragoo",
+  "common_name": "Greylag Goose",
+  "scientific_name": "Anser anser",
+  "extra_name": "Goose",
+  "description": "The Greylag Goose is a large grey-brown goose with an orange bill and pink legs, and the ancestor of most farm geese. Wild flocks live on farmland and lakes in New Zealand.",
+  "sound_description": "A loud cackling 'aahng-ung-ung' on the ground or in flight, and a hiss when angry.",
+  "naughty_description": "a farmyard bouncer who hisses first and asks later"
+ },
+ {
+  "eBird": "afcdov1",
+  "common_name": "Barbary Dove",
+  "scientific_name": "Streptopelia roseogrisea",
+  "extra_name": "Dove",
+  "description": "The Barbary Dove is a slim, cream-coloured dove with a thin black half collar, kept as a cage bird for centuries. It was first brought to Nelson in 1867. Wild groups now live around places such as Kerikeri, Auckland and Hawke's Bay.",
+  "sound_description": "A soft, rolling coo.",
+  "naughty_description": "a cream-suited crooner with a tiny black bow tie on backwards"
+ },
+ {
+  "eBird": "spodov",
+  "common_name": "Spotted Dove",
+  "scientific_name": "Spilopelia chinensis",
+  "extra_name": "Dove",
+  "description": "The Spotted Dove is a long-tailed, buff-brown dove with a black patch of white spots on the back of its neck. It comes from southern Asia and was introduced here. It has lived wild in Auckland since the 1920s and has spread to Whangārei, the Bay of Plenty and Taupō.",
+  "sound_description": "A gentle, repeated coo, often from a roof or a power line.",
+  "naughty_description": "a garden loafer wearing a polka-dot scarf"
+ },
+ {
+  "eBird": "laukoo1",
+  "common_name": "Laughing Kookaburra",
+  "scientific_name": "Dacelo novaeguineae",
+  "extra_name": "Kookaburra",
+  "description": "The Laughing Kookaburra is a large Australian kingfisher with a pale head and a brown stripe through the eye. Sir George Grey released birds on Kawau Island in the early 1860s. A small number still live there and on the mainland nearby.",
+  "sound_description": "A loud, rolling laugh used to claim territory, often by several birds at once.",
+  "naughty_description": "a loudmouth who laughs before telling the joke"
+ },
+ {
+  "eBird": "galah",
+  "common_name": "Galah",
+  "scientific_name": "Eolophus roseicapilla",
+  "extra_name": "Galah",
+  "description": "The Galah is a pink and grey cockatoo and one of Australia's most common parrots. A small population lives in South Auckland, around Clevedon, Bombay and Ponui Island, and strays elsewhere are probably escaped cage birds.",
+  "sound_description": "Noisy in company, though quieter than most other cockatoos.",
+  "naughty_description": "a pink-chested larrikin who escaped and kept partying"
+ },
+ {
+  "eBird": "pagplo",
+  "common_name": "Pacific Golden Plover",
+  "scientific_name": "Pluvialis fulva",
+  "extra_name": "Plover",
+  "description": "The Pacific Golden Plover (kuriri) is a slim wader with gold-flecked wings that breeds on the tundra of Siberia and western Alaska. About 180 birds spend each summer on New Zealand harbours and estuaries, and numbers are falling.",
+  "sound_description": "A clear two-note whistle, 'tlu-ee', with the weight on the second note.",
+  "naughty_description": "a gold-sequinned traveller who refuses to own a winter coat"
+ },
+ {
+  "eBird": "whimbr5",
+  "common_name": "Whimbrel",
+  "scientific_name": "Numenius phaeopus",
+  "extra_name": "Whimbrel",
+  "description": "The Whimbrel is a brown wader with a long, down-curved bill and a striped crown. It breeds in eastern Siberia, and about 30 birds spend each summer in New Zealand, mostly at northern harbours and Farewell Spit.",
+  "sound_description": "A rippling whistle, which gave the bird its name.",
+  "naughty_description": "a bent-nosed beachcomber giggling at the crabs"
+ },
+ {
+  "eBird": "parjae",
+  "common_name": "Arctic Skua",
+  "scientific_name": "Stercorarius parasiticus",
+  "extra_name": "Skua",
+  "description": "The Arctic Skua is a dark, fast seabird that breeds in the far north and spends the northern winter in southern seas, including around New Zealand. It lives largely by chasing terns and gulls until they drop their fish.",
+  "sound_description": "A nasal mewing, repeated a few times. It is mostly silent away from the breeding grounds.",
+  "naughty_description": "a high-speed pirate who mews like a kitten"
+ },
+ {
+  "eBird": "lotjae",
+  "common_name": "Long-tailed Skua",
+  "scientific_name": "Stercorarius longicaudus",
+  "extra_name": "Skua",
+  "description": "The Long-tailed Skua is the smallest and slimmest of the skuas, with long central tail streamers in breeding dress. It breeds across the Arctic and is a rare visitor to New Zealand seas.",
+  "sound_description": "Like other skuas, it is mostly silent away from the breeding grounds, where it mews and wails.",
+  "naughty_description": "a slender pirate who dresses up for the robbery"
+ },
+ {
+  "eBird": "litter1",
+  "common_name": "Little Tern",
+  "scientific_name": "Sternula albifrons",
+  "extra_name": "Tern",
+  "description": "The Little Tern is a tiny white seabird with a black cap that plunges into shallow water for fish. Birds from eastern Asia visit New Zealand each summer, with flocks of 60 or more on the big northern harbours.",
+  "sound_description": "A loud, creaking chatter.",
+  "naughty_description": "a pocket-sized dive bomber who squeaks like a rusty gate"
+ },
+ {
+  "eBird": "whwter",
+  "common_name": "White-winged Black Tern",
+  "scientific_name": "Chlidonias leucopterus",
+  "extra_name": "Tern",
+  "description": "The White-winged Black Tern is a small tern that breeds in marshes across Europe and Asia. It visits New Zealand regularly, from the harbours of Northland to the lagoons of Southland. In breeding dress it has a black body and pale wings.",
+  "sound_description": "Mostly heard around its breeding marshes, where parents call to their young.",
+  "naughty_description": "a marsh dancer who packs only one good outfit"
+ },
+ {
+  "eBird": "arcter",
+  "common_name": "Arctic Tern",
+  "scientific_name": "Sterna paradisaea",
+  "extra_name": "Tern",
+  "description": "The Arctic Tern is a slim white tern that breeds in the far north and flies to the Antarctic and back, seeing two summers each year. Birds pass New Zealand on the way, most often in November.",
+  "sound_description": "A sharp alarm call when anything enters the colony, and an advertising call between birds.",
+  "naughty_description": "a sun-chaser who has not seen winter in years"
+ }
+]
