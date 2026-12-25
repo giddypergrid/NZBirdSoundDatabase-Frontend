@@ -19,7 +19,6 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
         <Link className="site" to="/" aria-label="NZ Bird Sounds, home"><Pixels rows={WORDMARK} colors={INK} /></Link>
         <nav aria-label="Main">
           <Link to="/">Birds</Link>
-          <Link to="/match">Match a sound</Link>
           <Link to="/legal#data">Credits</Link>
         </nav>
       </div>

@@ -5,7 +5,7 @@ const UPDATES = [
   'We gladly reconstructed the website.',
   'We added more birds.',
   'We seriously reconstructed the database, so what you see now will be much different.',
-  'We upgraded the description match and plan to cancel “Match a sound”.',
+  'We upgraded the description match and cancelled “Match a sound”.',
 ];
 
 const NoticeBoard: React.FC = () => (

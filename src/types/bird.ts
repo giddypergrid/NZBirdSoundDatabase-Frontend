@@ -23,16 +23,3 @@ export interface BirdListParams {
   quantity?: number;   // -1 = no pagination, dump all
   page?: number;
 }
-
-// ==================== Classify Types ====================
-
-export interface ClassifyPrediction {
-  eBird: string;
-  confidence: number;
-}
-
-export interface ClassifyResponse {
-  eBird: string;
-  confidence: number;
-  top_predictions: ClassifyPrediction[];
-}
