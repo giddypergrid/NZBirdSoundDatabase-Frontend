@@ -87,12 +87,13 @@
 .nzb .board li + li { margin-top: 5px; }
 .nzb .board li::before { content: '–'; position: absolute; left: 0; }
 
-.nzb .search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 22px 0 0; }
+.nzb .search { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 22px 0 0; }
 .nzb .search-modes { display: flex; gap: 4px; margin-right: 8px; }
 .nzb .search-modes button { height: 40px; padding: 0 12px; background: #e6eef1; border: 2px outset #f3f7f8; }
 .nzb .search-modes button[aria-pressed='true'] { background: #fff; border-style: inset; font-weight: 700; }
-.nzb .search input { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 10px; font: inherit; border: 2px inset #c9d3d8; background: #fff; }
-.nzb .search input::placeholder { color: #61707a; }
+.nzb .search input, .nzb .search textarea { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 10px; font: inherit; border: 2px inset #c9d3d8; background: #fff; }
+.nzb .search textarea { height: auto; max-height: 260px; padding: 7px 10px; resize: none; }
+.nzb .search input::placeholder, .nzb .search textarea::placeholder { color: #61707a; }
 .nzb .search-go { height: 40px; padding: 0 20px; }
 .nzb .search-error { flex-basis: 100%; color: #a3260b; }
 .nzb .linkish { margin-left: 10px; font-size: 16px; font-weight: 400; color: #0a4f8a; text-decoration: underline; }
@@ -197,6 +198,7 @@
   .nzb .ranked { grid-template-columns: 1fr; }
   .nzb .pick input { height: 40px; } .nzb .known li, .nzb .jump a { padding: 8px 0; }
   .nzb .search-modes { flex-basis: 100%; margin: 0; } .nzb .search-modes button { flex: 1; }
+  .nzb .search textarea { flex-basis: 100%; } .nzb .search textarea + .search-go { flex: 1; }
   .nzb .hello { grid-template-columns: 1fr; gap: 18px; padding-top: 60px !important; }
   .nzb .sitter { --px: 3px; }
   .nzb .frame > img { height: 220px; }

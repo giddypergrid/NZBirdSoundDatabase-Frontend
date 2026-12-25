@@ -1,35 +1,32 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Bird, SearchByDescriptionHit } from 'types/bird';
-import { searchApi } from 'services/api';
+import { countWords, loadDescribeSearch } from 'helpers/describeSearch';
+import { Bird } from 'types/bird';
 
 /** Lower case without macrons, so tui finds tūī. */
 const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export type SearchMode = 'name' | 'description';
 
+/** How many birds a description gives, and how many words it may have. */
+const MATCHES = 6;
+const MOST_WORDS = 300;
+
 /**
- * Unified bird search that supports both name (substring) and description
- * (semantic) modes.
+ * Bird search by name (part of the name) or by description.
  *
- *  - `filteredBirds`: the Bird[] to display, in the right order.
+ *  - `filteredBirds`: the birds to show, in the right order.
  *  - `handleSearch(query, mode)`: run a search. Mode defaults to 'name'.
- *  - `semanticHits`: raw hit metadata (score, best_field, strong_match) for
- *    the most recent description search, indexed by eBird. Empty for name
- *    searches.
- *  - `isSearching`: true while a semantic request is in flight.
- *  - `searchError`: error message if the description endpoint failed.
- *  - `activeMode`: which mode produced the current `filteredBirds` list.
+ *  - `isSearching`: true while a description search is running.
+ *  - `searchError`: what to tell the visitor when a search did not run.
  */
 export const useBirdSearch = (allBirds: Bird[]) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeMode, setActiveMode] = useState<SearchMode>('name');
-  const [semanticEBirdIds, setSemanticEBirdIds] = useState<string[]>([]);
-  const [semanticHitMap, setSemanticHitMap] = useState<Record<string, SearchByDescriptionHit>>({});
+  const [found, setFound] = useState<string[] | null>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const [validationError, setValidationError] = useState<string | null>(null);
 
-  // Prevent out-of-order responses from clobbering a newer query.
+  // Prevent out-of-order answers from replacing a newer query.
   const latestRequestId = useRef(0);
 
   const filteredBirds: Bird[] = useMemo(() => {
@@ -39,81 +36,41 @@ export const useBirdSearch = (allBirds: Bird[]) => {
       const q = plain(searchQuery);
       return allBirds.filter(b => plain(`${b.common_name} ${b.scientific_name} ${b.extra_name ?? ''}`).includes(q));
     }
-    // description mode: order by semanticEBirdIds, keep only birds we have data for
-    if (semanticEBirdIds.length === 0 && activeMode === "description") return [];
     const eBirdToBird = new Map(allBirds.map(b => [b.eBird, b]));
-    return semanticEBirdIds
-      .map(ebird => eBirdToBird.get(ebird))
-      .filter((b) => Boolean(b)) as Bird[];
-  }, [searchQuery, activeMode, semanticEBirdIds, allBirds]);
+    // Without the word file, the texts that came with the birds are searched instead.
+    const codes = found ?? countWords(searchQuery, allBirds.map(b => ({ eBird: b.eBird, text: `${b.common_name} ${b.extra_name ?? ''} ${b.description ?? ''} ${b.sound_description ?? ''}` })));
+    return codes.map(eBird => eBirdToBird.get(eBird)).filter(Boolean).slice(0, MATCHES) as Bird[];
+  }, [searchQuery, activeMode, found, allBirds]);
 
   const handleSearch = useCallback(async (query: string, mode: SearchMode = 'name') => {
+    const requestId = ++latestRequestId.current;
     const trimmed = query.trim();
     setSearchQuery(trimmed);
     setActiveMode(mode);
     setSearchError(null);
-    setValidationError(null);
+    setFound([]);
+    setIsSearching(false);
 
-    if (!trimmed) {
-      setSemanticEBirdIds([]);
-      setSemanticHitMap({});
+    if (mode === 'name') return;
+    if (!trimmed) { loadDescribeSearch().catch(() => {}); return; }   // fetches the file while the visitor types
+
+    const wordCount = trimmed.split(/\s+/).length;
+    if (wordCount > MOST_WORDS) {
+      setSearchError(`That is ${wordCount} words. Please keep it under ${MOST_WORDS}.`);
       return;
     }
 
-    if (mode === 'name') {
-      // synchronous substring filter handled by useMemo
-      setSemanticEBirdIds([]);
-      setSemanticHitMap({});
-      return;
-    }
-
-    // mode === 'description': validate word count
-    const wordCount = trimmed.split(/\s+/).filter(w => w.length > 0).length;
-    if (wordCount < 3) {
-      setValidationError('Description search requires at least 3 words');
-      setSemanticEBirdIds([]);
-      setSemanticHitMap({});
-      return;
-    }
-    if (wordCount > 200) {
-      setValidationError(`Description is too long (${wordCount} words). Please keep it under 200 words.`);
-      setSemanticEBirdIds([]);
-      setSemanticHitMap({});
-      return;
-    }
-
-    // call the semantic-search endpoint
-    const requestId = ++latestRequestId.current;
     setIsSearching(true);
     try {
-      const { data } = await searchApi.byDescription(trimmed, 4);
-      if (requestId !== latestRequestId.current) return; // stale response
-      const semanticEBirdIds = data.results.map(r => r.eBird);
-      const map: Record<string, SearchByDescriptionHit> = {};
-      data.results.forEach(r => { map[r.eBird] = r; });
-      setSemanticEBirdIds(semanticEBirdIds);
-      setSemanticHitMap(map);
-    } catch (err: any) {
-      if (requestId !== latestRequestId.current) return;
-      console.error('Semantic search failed:', err);
-      setSemanticEBirdIds([]);
-      setSemanticHitMap({});
-      setSearchError(err?.response?.data?.error || 'Search failed. Try again.');
+      const rank = await loadDescribeSearch();
+      await new Promise(done => { setTimeout(done, 30); });   // lets a slow phone draw "Searching" first
+      if (requestId === latestRequestId.current) setFound(rank(trimmed));
+    } catch {
+      if (requestId === latestRequestId.current) setFound(null);
     } finally {
-      if (requestId === latestRequestId.current) {
-        setIsSearching(false);
-      }
+      if (requestId === latestRequestId.current) setIsSearching(false);
     }
   }, []);
 
-  return {
-    filteredBirds,
-    handleSearch,
-    activeMode,
-    semanticHitMap,
-    isSearching,
-    searchError,
-    validationError,
-    searchQuery,
-  };
+  return { filteredBirds, handleSearch, isSearching, searchError, searchQuery };
 };

@@ -9,6 +9,7 @@ import { birdName, byName } from 'helpers/birds';
 import { useBirds } from 'hooks/useBirds';
 
 const FIRST = 30;
+const short = (text: string) => (text.length > 80 ? `${text.slice(0, 80).trim()}…` : text);
 
 const HomePage: React.FC = () => {
   usePage('NZ Bird Sound Database');
@@ -26,7 +27,7 @@ const HomePage: React.FC = () => {
         <SearchRow search={search} />
         <h2 aria-live="polite">
           {isLoading ? 'Loading the birds' : isError ? 'The birds did not load. Reload to try again.' : search.isSearching ? 'Searching'
-            : search.q ? <>{list.length} {list.length === 1 ? 'match' : 'matches'} for “{search.q}” <button type="button" className="linkish" onClick={() => search.go('', 'name')}>Show all {birds.length}</button></>
+            : search.q ? <>{list.length} {list.length === 1 ? 'match' : 'matches'} for “{short(search.q)}” <button type="button" className="linkish" onClick={() => search.go('', 'name')}>Show all {birds.length}</button></>
               : `All ${birds.length} birds, more or less`}
         </h2>
         {!search.q && !isLoading && !isError && <p>One of them is a wētā. It is in the recordings, so it is in the list.</p>}
