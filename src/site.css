@@ -134,35 +134,6 @@
 .nzb .plain p { margin-top: 10px; }
 .nzb .no-clip { display: inline-block; font-size: 14px; line-height: 32px; color: #4d5c66; }
 
-.nzb .match { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 34px; min-height: 340px; }
-.nzb .booth { align-self: flex-start; max-width: 600px; padding-bottom: 40px; }
-.nzb .booth > p { margin-top: 10px; }
-.nzb .match .play.big { height: 48px; padding: 0 22px; font-size: 17px; }
-.nzb .dot { width: 14px; height: 14px; border-radius: 50%; background: #c8321a; }
-.nzb .play[data-status='playing'] .dot { border-radius: 0; }
-.nzb .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 20px; }
-.nzb .pick span { display: block; font-size: 14px; }
-.nzb .pick input { max-width: 100%; font: 14px 'Trebuchet MS', 'Segoe UI', sans-serif; }
-.nzb .hint { font-size: 14px; }
-.nzb .take { margin-top: 18px; padding: 12px 14px 14px; background: #fff; border: 3px solid var(--ink); }
-.nzb .take p { font-weight: 700; overflow-wrap: anywhere; }
-.nzb .take audio { display: block; width: 100%; height: 40px; margin: 8px 0 12px; }
-.nzb .alert { padding: 8px 12px; background: #fff; border: 3px solid #a3260b; }
-.nzb .booth .linkish { margin-left: 0; }
-.nzb .judge { --px: 11px; flex: none; margin: 0 40px 60px 0; border-bottom: 5px solid #59636a; padding: 0 30px; }
-.nzb .match-band { background: var(--sky); border-bottom: 14px solid #7fb04c; }
-.nzb .wait { margin-top: 24px; font-size: 18px; }
-.nzb .answers h2:focus { outline: 0; }
-.nzb .ranked { grid-template-columns: repeat(2, 1fr); counter-reset: rank; }
-.nzb .ranked li { counter-increment: rank; }
-.nzb .ranked h3::before { content: counter(rank) '. '; }
-.nzb .score { display: flex; align-items: center; gap: 10px; }
-.nzb .score meter { width: 110px; height: 14px; }
-.nzb .known { margin-top: 30px; }
-.nzb .known summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
-.nzb .known ul { columns: 4 200px; margin-top: 10px; }
-.nzb .known li { break-inside: avoid; padding: 3px 0; }
-
 .nzb .prose { padding-top: 34px; }
 .nzb .prose p { max-width: 68ch; margin-top: 10px; }
 .nzb .jump a { display: inline-block; margin-right: 18px; }
@@ -194,9 +165,7 @@
   .nzb .cards { grid-template-columns: 1fr; }
   .nzb .play { height: 40px; }
   .nzb .no-clip { line-height: 40px; }
-  .nzb .match { display: block; padding-top: 22px; min-height: 0; } .nzb .judge { display: none; } .nzb .booth { padding-bottom: 26px; }
-  .nzb .ranked { grid-template-columns: 1fr; }
-  .nzb .pick input { height: 40px; } .nzb .known li, .nzb .jump a { padding: 8px 0; }
+  .nzb .jump a { padding: 8px 0; }
   .nzb .search-modes { flex-basis: 100%; margin: 0; } .nzb .search-modes button { flex: 1; }
   .nzb .search textarea { flex-basis: 100%; } .nzb .search textarea + .search-go { flex: 1; }
   .nzb .hello { grid-template-columns: 1fr; gap: 18px; padding-top: 60px !important; }

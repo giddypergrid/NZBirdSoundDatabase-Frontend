@@ -15,9 +15,11 @@ const photos = read(join(photoDir, 'manifest.json')) ?? {};
 const clips = read(join(audioDir, 'clips.json')) ?? {};
 const added = read(join(audioDir, 'new_species.json')) ?? [];
 
-// A second copy of the skylark, which the site leaves out.
-delete photos.brnsku3;
-delete clips.brnsku3;
+// Left out of the site, a second copy of the skylark and two birds that do not live in New Zealand.
+for (const code of ['brnsku3', 'blkoys', 'spocra1']) {
+  delete photos[code];
+  delete clips[code];
+}
 
 rmSync(out, { recursive: true, force: true });
 const problems = [];

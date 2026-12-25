@@ -30,8 +30,8 @@ const LegalPage: React.FC = () => {
             Many of these licences allow non-commercial use only. Follow the link beside a photo or clip before you reuse it.
           </p>
           <p>
-            The matching model learned from <a href={DATASET}>New Zealand Wildlife Short Sound Crops</a> by Olly Powell, published on Kaggle on behalf of the Department of Conservation
-            under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Part of that set was cut from <a href="https://xeno-canto.org/">xeno-canto</a> recordings, which carry their own licences.
+            The field recordings are part of <a href={DATASET}>New Zealand Wildlife Short Sound Crops</a> by Olly Powell, published on Kaggle on behalf of the Department of Conservation
+            under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
           </p>
           <p>
             The code is on GitHub, <a href="https://github.com/giddypergrid/NZBirdSoundDatabase-Frontend">website</a> and <a href="https://github.com/giddypergrid/NZBirdSoundDatabase-Backend">server</a>.
@@ -41,13 +41,12 @@ const LegalPage: React.FC = () => {
         <section id="privacy">
           <h2>Privacy</h2>
           <p>This is a non-commercial educational project. It has no accounts, no analytics, no advertising, no cookies and no browser storage.</p>
-          <p>When you match a sound, the recording goes to the server for that one job and is not kept.</p>
         </section>
 
         <section id="terms">
           <h2>Terms</h2>
-          <p>The site is for learning and research. A computer model makes the matches and it can be wrong, so ask an expert when the answer matters.</p>
-          <p>Please do not upload unlawful content or try to disrupt the service. The site comes as it is, without warranty, and may change or close.</p>
+          <p>The site is for learning and research. The description search gives its best guesses and it can be wrong, so ask an expert when the answer matters.</p>
+          <p>Please do not try to disrupt the service. The site comes as it is, without warranty, and may change or close.</p>
         </section>
 
         <section id="contact">

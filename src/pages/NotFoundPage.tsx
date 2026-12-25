@@ -8,7 +8,7 @@ const NotFoundPage: React.FC = () => {
     <Shell>
       <div className="wrap plain">
         <h1>This page has flown off</h1>
-        <p>Try <Link to="/">the bird list</Link> or <Link to="/match">match a sound</Link>.</p>
+        <p>Try <Link to="/">the bird list</Link>.</p>
       </div>
     </Shell>
   );
